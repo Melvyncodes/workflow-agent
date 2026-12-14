@@ -14,7 +14,7 @@ function render() {
   el("message").textContent = warning;
   if (!state) return;
   el("summary").textContent = state.request;
-  el("stage").textContent = state.stage;
+  el("lane-" + state.stage).append(el("case"));
   el("queue").value = state.lane;
   el("queue").disabled = state.stage !== "review";
   el("action").hidden = state.stage === "closed";
@@ -38,6 +38,9 @@ el("create").onsubmit = event => {
   try { save(startCase(el("request").value)); }
   catch (error) { el("message").textContent = error.message; }
 };
-el("action").onclick = () => save(advance(state, el("queue").value));
+el("action").onclick = () => {
+  save(advance(state, el("queue").value));
+  el(state.stage === "closed" ? "reset" : "action").focus();
+};
 el("reset").onclick = () => { el("create").reset(); save(null); };
 render();

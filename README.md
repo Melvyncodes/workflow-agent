@@ -11,3 +11,7 @@ From the repository folder, run `python -m http.server 8000 --bind 127.0.0.1` an
 ## Test
 
 Run `node --test` with Node 22 or later. The four tests cover routing, input validation, approval and persistence across stages, and rejection of damaged snapshots.
+
+## Design reference
+
+[Wekan](https://github.com/wekan/wekan) informed the stage-based board. The local case moves from Review to Ready to Closed when the corresponding action is completed.

@@ -1,3 +1,32 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Handoff Desk</title><link rel="stylesheet" href="./style.css"></head>
-<body><main><h1>Handoff Desk</h1><p>Route a sample support request, review its queue, and record a local handoff.</p><form id="create"><label for="request">Sample request</label><textarea id="request" maxlength="500" required>Printer offline</textarea><button>Suggest queue</button></form><section id="case" hidden><h2 id="summary"></h2><p>Stage · <strong id="stage"></strong></p><label for="queue">Queue</label><select id="queue"><option>general</option><option>billing</option><option>service</option></select><button id="action"></button><ol id="history"></ol><button id="reset">Clear and start another case</button></section><p id="message" role="status"></p><p>One case is stored in this browser. Use fictional requests. Handoffs are simulated locally.</p></main><script type="module" src="./app.mjs"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Handoff Desk</title>
+  <link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <main>
+    <header><h1>Handoff Desk</h1><p>Route a sample support request and record its local handoff.</p></header>
+    <form id="create">
+      <label for="request">Sample request</label><textarea id="request" maxlength="500" required>Printer offline</textarea>
+      <button>Suggest queue</button>
+    </form>
+    <div class="board" aria-label="Case workflow">
+      <section class="lane" data-stage="review"><h2>Review</h2><div id="lane-review"></div></section>
+      <section class="lane" data-stage="ready"><h2>Ready</h2><div id="lane-ready"></div></section>
+      <section class="lane" data-stage="closed"><h2>Closed</h2><div id="lane-closed"></div></section>
+    </div>
+    <article id="case" hidden>
+      <h3 id="summary"></h3>
+      <label for="queue">Queue</label>
+      <select id="queue"><option>general</option><option>billing</option><option>service</option></select>
+      <button id="action"></button>
+      <details><summary>Case history</summary><ol id="history"></ol></details>
+      <button id="reset">Start another case</button>
+    </article>
+    <p id="message" role="status"></p>
+    <footer>One fictional case is stored in this browser. Handoffs are simulated locally.</footer>
+  </main>
+</body>
+</html>
