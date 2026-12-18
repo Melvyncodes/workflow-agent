@@ -1,17 +1,28 @@
 # Handoff Desk
 
-Route a sample support request, review its queue, and record a local handoff.
+A local support workflow that proposes a queue, waits for review and creates a durable assigned task. The decision-maker can override the recommendation or reject the request. This is rule-based automation, not an LLM. It does not send email or contact other services.
 
-A deterministic workflow agent suggests billing, service or general based on whole words. Billing takes precedence over service. A human reviews the suggestion, may change the queue and records the handoff. A three-entry decision history explains the outcome. One case persists in browser local storage across reloads. Validation replays the expected transitions before accepting a saved case. Storage errors produce a visible warning. Try “Printer offline”, override service to general, approve, reload and record the local handoff. Clearing a closed case removes its saved snapshot. No real tickets are sent. Use one tab per demo. No hosted model or credentials are required.
+- [Try the static workflow walkthrough](https://melvyncodes.github.io/workflow-agent/). This version simulates one handoff in your browser.
+- Run the working local workspace from the repo root with Python 3.10 or later:
 
-## Run locally
+```sh
+python handoff.py
+```
 
-From the repository folder, run `python -m http.server 8000 --bind 127.0.0.1` and open http://localhost:8000/. The same relative assets work under a GitHub Pages repository path.
+Open http://127.0.0.1:8000. Enter "Printer offline", review the suggested service queue, switch to General if appropriate, and choose **Approve and queue**. The case moves to Assigned and includes a next action. After you choose **Mark done**, open the decision history. Use **Reject** on a second case to see that no task is created.
 
-## Test
+## Implementation
 
-Run `node --test` with Node 22 or later. The four tests cover routing, input validation, approval and persistence across stages, and rejection of damaged snapshots.
+- Python standard-library HTTP server; no account, API key, or package installation.
+- SQLite stores requests, tasks, and decision history in `handoffs.sqlite3`. Use `--db` or `--port` to override the defaults.
+- An approval creates the task, moves the case, and records history in one transaction. Scoped transitions prevent repeat approvals and invalid state changes.
+- The app listens on IPv4 loopback; a per-session form token prevents unrelated pages submitting actions. This is a single-user demo, not a public or multi-user ticketing service. Use fictional requests.
 
-## Design reference
+## Tests
 
-[Wekan](https://github.com/wekan/wekan) informed the stage-based board. The local case moves from Review to Ready to Closed when the corresponding action is completed.
+```sh
+python -m unittest -v
+node --test
+```
+
+The Python tests drive the HTTP form endpoints and check the rendered queue and decision history. The JS tests cover the static walkthrough. The [Wekan board](https://github.com/wekan/wekan) informed the stage layout.
