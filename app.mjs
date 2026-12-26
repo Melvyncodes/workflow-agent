@@ -35,12 +35,14 @@ function save(next) {
 }
 el("create").onsubmit = event => {
   event.preventDefault();
-  try { save(startCase(el("request").value)); }
+  try { save(startCase(el("request").value)); el("queue").focus(); }
   catch (error) { el("message").textContent = error.message; }
 };
 el("action").onclick = () => {
   save(advance(state, el("queue").value));
   el(state.stage === "closed" ? "reset" : "action").focus();
 };
-el("reset").onclick = () => { el("create").reset(); save(null); };
+el("reset").onclick = () => { el("create").reset(); save(null); el("request").focus(); };
 render();
+
+

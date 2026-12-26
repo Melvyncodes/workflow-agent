@@ -28,3 +28,13 @@ footer { font-size: .86rem; color: #516481; padding: .5rem 0; }
 :focus-visible { outline: 2px solid #315bd4; outline-offset: 3px; }
 @media (max-width: 670px) { .board { grid-template-columns: 1fr; } .lane { min-height: 3.4rem; } }
 @media (max-width: 440px) { form { grid-template-columns: 1fr; } }
+
+
+/* Improve case handoff focus and distinguish the active queue */
+.lane:has(#case:not([hidden])){box-shadow:inset 0 3px #384489}#history li{padding:.5rem 0;border-bottom:1px solid #26284125}#request{resize:vertical;line-height:1.6}#summary{overflow-wrap:anywhere}@media(max-width:42rem){.board{grid-template-columns:1fr}}
+:where(h1,h2,h3){text-wrap:balance}
+:where(button,summary,a,input,textarea,select):focus-visible{outline:3px solid currentColor;outline-offset:3px}
+:where(button,select,summary){cursor:pointer}
+:where(button:disabled,select:disabled){cursor:default}
+@media(max-width:40rem){main,fieldset,section,article,form,form>*{min-width:0}h1,h2,h3,p,li,dd{overflow-wrap:anywhere}input:not([type=checkbox]):not([type=radio]),textarea,select{font-size:16px;max-width:100%}button,summary{min-height:44px}}
+@media(prefers-reduced-motion:no-preference){button:not(:disabled){transition:filter .16s ease,box-shadow .16s ease}button:not(:disabled):hover{filter:brightness(1.08);box-shadow:0 2px 7px #0002}}
