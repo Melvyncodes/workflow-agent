@@ -1,40 +1,52 @@
 * { box-sizing: border-box; }
-:root { font: 1rem/1.48 system-ui,sans-serif; color: #262841; background: #eef3fa; }
+:root { font: 1rem/1.48 system-ui,sans-serif; color: #202B20; background: #F7F5EF; }
 body { margin: 0; }
 main { width: min(71rem, calc(100% - 2rem)); margin: auto; padding: 1.4rem 0; }
-header { border-radius: 1rem; background: #233f83; color: #fff; padding: clamp(1.1rem, 4vw, 2.3rem); }
+header { border-radius: 1rem; background: #202B20; color: #FFFDF8; padding: clamp(1.1rem, 4vw, 2.3rem); }
 h1 { font-size: clamp(2rem, 6vw, 4rem); letter-spacing: -.06em; line-height: 1; margin: 0; }
-header p { margin: .6rem 0 0; color: #dfe7ff; }
+header p { margin: .6rem 0 0; color: #9CAF88; }
 form { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .4rem .55rem; margin: 1rem 0; align-items: end; max-width: 47rem; }
 form label { grid-column: 1 / -1; }
 .board { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .8rem; margin: 1.15rem 0 0; }
-.lane { padding: .7rem; min-height: 10rem; border: 1px solid #c8d4e5; border-top: 5px solid #bd6c51; border-radius: .65rem; background: #f7f9fd; }
-.lane[data-stage="ready"] { border-top-color: #3376b2; }
-.lane[data-stage="closed"] { border-top-color: #986caa; }
+.lane { padding: .7rem; min-height: 10rem; border: 1px solid #C7CEBD; border-top: 5px solid #E8412C; border-radius: .65rem; background: #DEE6D6; }
+.lane[data-stage="ready"] { border-top-color: #E8412C; }
+.lane[data-stage="closed"] { border-top-color: #6A795D; }
 h2 { font-size: 1.03rem; margin: 0 0 .55rem; }
 h3 { margin: 0 0 .7rem; overflow-wrap: anywhere; font-size: 1.07rem; }
-#case { background: #fff; padding: .85rem; border: 1px solid #c8d4e5; border-radius: .42rem; box-shadow: 0 .25rem .4rem #233f8310; }
+#case { background: #FFFDF8; padding: .85rem; border: 1px solid #C7CEBD; border-radius: .42rem; box-shadow: 0 .25rem .4rem #233f8310; }
 label { display: block; font-size: .84rem; font-weight: 700; }
 select, textarea, button { font: inherit; padding: .52rem .6rem; border-radius: .35rem; max-width: 100%; }
-select, textarea { color: inherit; border: 1px solid #8192b2; background: #fff; width: 100%; }
+select, textarea { color: inherit; border: 1px solid #6A795D; background: #FFFDF8; width: 100%; }
 textarea { resize: vertical; min-height: 3rem; }
-button { background: #233f83; color: #fff; border: 1px solid transparent; font-weight: 700; cursor: pointer; }
+button { background: #202B20; color: #FFFDF8; border: 1px solid transparent; font-weight: 700; cursor: pointer; }
 #action, #reset { margin-top: .65rem; }
-details { margin-top: .7rem; color: #516481; font-size: .88rem; }
+details { margin-top: .7rem; color: #43543B; font-size: .88rem; }
 summary { cursor: pointer; }
 ol { padding-left: 1.3rem; }
-#message { color: #73314f; }
-footer { font-size: .86rem; color: #516481; padding: .5rem 0; }
-:focus-visible { outline: 2px solid #315bd4; outline-offset: 3px; }
+#message { color: #43543B; }
+footer { font-size: .86rem; color: #43543B; padding: .5rem 0; }
+:focus-visible { outline: 2px solid #E8412C; outline-offset: 3px; }
 @media (max-width: 670px) { .board { grid-template-columns: 1fr; } .lane { min-height: 3.4rem; } }
 @media (max-width: 440px) { form { grid-template-columns: 1fr; } }
 
 
 /* Improve case handoff focus and distinguish the active queue */
-.lane:has(#case:not([hidden])){box-shadow:inset 0 3px #384489}#history li{padding:.5rem 0;border-bottom:1px solid #26284125}#request{resize:vertical;line-height:1.6}#summary{overflow-wrap:anywhere}@media(max-width:42rem){.board{grid-template-columns:1fr}}
+.lane:has(#case:not([hidden])){box-shadow:inset 0 3px #E8412C}#history li{padding:.5rem 0;border-bottom:1px solid #26284125}#request{resize:vertical;line-height:1.6}#summary{overflow-wrap:anywhere}@media(max-width:42rem){.board{grid-template-columns:1fr}}
 :where(h1,h2,h3){text-wrap:balance}
 :where(button,summary,a,input,textarea,select):focus-visible{outline:3px solid currentColor;outline-offset:3px}
 :where(button,select,summary){cursor:pointer}
 :where(button:disabled,select:disabled){cursor:default}
 @media(max-width:40rem){main,fieldset,section,article,form,form>*{min-width:0}h1,h2,h3,p,li,dd{overflow-wrap:anywhere}input:not([type=checkbox]):not([type=radio]),textarea,select{font-size:16px;max-width:100%}button,summary{min-height:44px}}
 @media(prefers-reduced-motion:no-preference){button:not(:disabled){transition:filter .16s ease,box-shadow .16s ease}button:not(:disabled):hover{filter:brightness(1.08);box-shadow:0 2px 7px #0002}}
+
+/* Sage, off-white and tomato red */
+header{background:#9CAF88;color:#202B20}
+header p{color:#202B20}
+.lane{border-top-color:#9CAF88}
+.lane[data-stage=ready]{border-color:#43543B}
+.lane[data-stage=closed]{border-color:#202B20}
+.lane:has(#case:not([hidden])){box-shadow:inset 0 4px #E8412C}
+#action{background:#E8412C;color:#160D08}
+@media screen {
+  :is(button,a,select,input,textarea,summary):focus-visible { outline: 3px solid #202B20; outline-offset: 3px; box-shadow: 0 0 0 3px #FFFDF8; }
+}
