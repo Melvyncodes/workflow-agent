@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Lato:wght@400;700&display=swap");
 * { box-sizing: border-box; }
 :root { font: 1rem/1.48 system-ui,sans-serif; color: #132942; background: #F2F7FB; }
 body { margin: 0; }
@@ -81,4 +82,23 @@ main>header a,main>header .eyebrow{color:white}
 
 
 
+}
+
+/* Montserrat headings and Lato interface */
+:root {
+  --display-face: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  --reading-face: "Lato", system-ui, sans-serif;
+}
+html, body, body :is(button, input, select, label, legend, summary, dt, dd, footer) {font-family:var(--reading-face)}
+body :is(h1,h2,h3) {font-family:var(--display-face);font-weight:700;line-height:1.14}
+body header h1, body #home h1, body .mast h1, body .hero h1 {letter-spacing:-.025em;line-height:1.06;font-weight:700}
+body h2, body h3 {letter-spacing:-.025em;text-wrap:balance}
+body :is(button,legend) {font-weight:700}
+body :is(td,dd,output) {font-variant-numeric:tabular-nums}
+
+
+
+@media(max-width:40rem){
+  body :is(h1,h2,h3,button,label){overflow-wrap:anywhere}
+  body :is(input,textarea,select){font-size:1rem}
 }
